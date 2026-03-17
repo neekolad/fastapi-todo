@@ -80,6 +80,9 @@ def login_user(request: Request, username: str = Form(...), password: str = Form
     # print("password:", user["password"])
     # print("provided password:", password)
 
+    print("TYPE hashed:", type(user["password"]))
+    print("VALUE hashed:", user["password"])
+
     if not user or not verify_password(password, user["password"]):
         request.session["message"] = "Invalid username or password"
         return RedirectResponse("/login", status_code=303)
@@ -114,6 +117,8 @@ def tasks_page(request: Request):
     cursor.execute("SELECT * FROM tasks WHERE user_id = ?", (user_id,))
     tasks = cursor.fetchall()
     conn.close()
+
+    print(f"USER ID: {user_id}, TASKS: {tasks}")
 
     error = request.query_params.get("error")
     

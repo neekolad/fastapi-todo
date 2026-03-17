@@ -3,13 +3,14 @@
 <head>
     <title>FastAPI To-do</title>
     <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 
 
 <!-- <div style="text-align: center; margin-left: auto; margin-right: auto; background-color: blueviolet;"> -->
 
-<div class="nav">
+<div class="mb-4 text-center">
     <h1>FastAPI To-do App</h1>
     {% if request.session.get("username") %}
         <a>Welcome, {{ request.session.get("username") }}!</a> |
