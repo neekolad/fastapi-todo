@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<div class="nav">
+    {% if message %}
+    <p style="color:red;">{{ message }}</p>
+    {% endif %}
+    <h2>Login</h2>
+    <form method="post" action="/login">
+        <input type="text" name="username" placeholder="username"><br><br>
+        <input type="password" name="password" placeholder="password"><br><br>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FastAPI To-do</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+
+<!-- <div style="text-align: center; margin-left: auto; margin-right: auto; background-color: blueviolet;"> -->
+
+<div class="nav">
+    <h1>FastAPI To-do App</h1>
+    {% if request.session.get("username") %}
+        <a>Welcome, {{ request.session.get("username") }}!</a> |
+        <a href="/tasks">Dashboard</a> |
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a> |
+        <a href="/register">Register</a>
+    {% endif %}
+</div>
+
+
+<hr>
+
+{% block content %}{% endblock %}
+
+<hr>
+</body>
+</html>
